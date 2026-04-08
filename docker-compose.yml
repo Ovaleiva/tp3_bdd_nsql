@@ -1,0 +1,27 @@
+services:
+  # 1. La Base de Datos (Redis)
+  redis-tp3:
+    image: redis:alpine
+    container_name: db_redis_tp3
+    ports:
+      - "6379:6379"
+
+  # 2. El Backend (Python/Flask)
+  api-tp3:
+    build: ./api_backend
+    container_name: backend_flask_tp3
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./api_backend:/app
+    depends_on:
+      - redis-tp3
+
+  # 3. El Frontend (Nginx/HTML) <-- ESTO ES LO NUEVO
+  frontend-tp3:
+    image: nginx:alpine
+    container_name: frontend_nginx_tp3
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend_client:/usr/share/nginx/html
